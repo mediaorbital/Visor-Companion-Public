@@ -14,7 +14,7 @@ enum SetupGuide {
         Step(title: "Install DJI Assistant 2",
              body: "Install DJI Assistant 2 (Consumer Drones Series) on this Mac once, so the goggles' USB drivers are in place. Quit Assistant before you connect: only one app can use the goggles at a time."),
         Step(title: "Turn on OTG mode",
-             body: "Connect the goggles to this Mac with a USB-C data cable. If you do not use an OTG adapter, turn on OTG mode on the goggles first."),
+             body: "Connect the goggles to this Mac with a USB-C data cable. If you do not use an OTG adapter, turn on OTG mode first: on the goggles, open the stock side menu (left), go to Settings › About, then scroll down 9 items (or up 5) to \"OTG Wired Connection to Computer\" and turn it on."),
         Step(title: "Give your Mac a moment",
              body: "After you plug in, macOS can take up to a minute to recognize the goggles. Leave the cable connected and wait until this window shows \"Goggles on USB: detected\". There is no need to unplug or restart."),
         Step(title: "Allow your browser to find Companion",

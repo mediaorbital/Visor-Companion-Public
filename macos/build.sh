@@ -15,7 +15,7 @@ export MACOSX_DEPLOYMENT_TARGET=12.0
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$REPO/Cargo.toml" | head -1)
 MAC_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' runtime/Cargo.toml | head -1)
 [ "$VERSION" = "$MAC_VERSION" ] || { echo "macos/runtime/Cargo.toml is $MAC_VERSION but the companion is $VERSION" >&2; exit 1; }
-BUILD=1
+BUILD=2   # 2: OTG menu path in the setup guide
 [ "$(uname -m)" = arm64 ] || { echo "build on a Mac with Apple silicon" >&2; exit 1; }
 
 # Same compiler as Windows: the channel pinned in rust-toolchain.toml, through rustup.
