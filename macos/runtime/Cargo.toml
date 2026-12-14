@@ -1,0 +1,36 @@
+[package]
+name = "visor-companion-macos"
+# Must equal the version in the root Cargo.toml; macos/build.sh refuses to build otherwise.
+version = "0.2.2"
+edition = "2021"
+description = "macOS build of the Visor Companion relay: the shared sources in src/ and engine/, linked into the Mac app"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+# Linked into the Swift window, so the Mac app runs as one process like the Windows one.
+crate-type = ["staticlib"]
+path = "lib.rs"
+
+# Same pinned versions as the root Cargo.toml (windows-sys is not needed on macOS).
+[dependencies]
+reqwest = { version = "=0.13.5", default-features = false, features = ["blocking", "rustls-no-provider"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-root-certs = "=1.0.11"
+httpdate = "=1.0.3"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "time", "macros"] }
+
+[features]
+# Same diagnostics feature as Windows: one stderr line per relay command (operation and
+# outcome, never payloads) when VISOR_COMPANION_TRACE is set. The window keeps them in its
+# exportable log.
+trace = []
+
+[build-dependencies]
+cc = "=1.10.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
